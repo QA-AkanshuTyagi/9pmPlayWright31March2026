@@ -114,3 +114,29 @@ const emp1 = new employees1(15000);
 //emp1.salary = 25000; /// why it is executing??
 
 console.log(emp1.salary);
+
+console.log(
+  "*************************************************************************",
+);
+
+////////////////////////////////////////////////////////
+
+// getter setter method --- Pvt ko call karne ka ek way h
+// Data hiding / Data controlling
+
+class student1 {
+  private marks = 81;
+
+  getmarks() {
+    return this.marks;
+  }
+
+  setmarks(newmarks: number) {
+    this.marks = newmarks;
+  }
+}
+
+const ac = new student1();
+
+ac.setmarks(89); // set the new value to variable
+console.log(ac.getmarks()); // get the pvt variable

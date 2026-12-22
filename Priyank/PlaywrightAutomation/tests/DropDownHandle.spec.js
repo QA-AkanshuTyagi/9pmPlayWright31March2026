@@ -34,66 +34,56 @@ drop.selectOption({})
 
 */
 
+import { test, expect } from "@playwright/test";
 
-import {test, expect} from '@playwright/test'
+test("Dropdown handling for Single Value", async ({ page }) => {
+  await page.goto("https://testautomationpractice.blogspot.com");
 
-test ('Dropdown handling for Single Value', async ({page})=>{
+  const country_dropdown = await page.locator("#country");
 
-    await page.goto('https://testautomationpractice.blogspot.com')
-    
-    const country_dropdown = await page.locator("#country")
+  // values
+  // label
+  // index
+  // text
 
-    // values
-    // label
-    // index
-    // text
+  //await country_dropdown.selectOption('france')         //Values
+  // await country_dropdown.selectOption({label: 'Brazil'})         //Label - always use Text value
+  // await country_dropdown.selectOption({index:2})         //index
+  await country_dropdown.selectOption("India"); //text
 
-    //await country_dropdown.selectOption('france')         //Values
-    // await country_dropdown.selectOption({label: 'Brazil'})         //Label - always use Text value
-    // await country_dropdown.selectOption({index:2})         //index
-    await country_dropdown.selectOption('India')         //text
+  const dropCount = await page.locator("//select[@id='country']/option");
+  await expect(dropCount).toHaveCount(10);
+});
 
-    const dropCount = await page.locator("//select[@id='country']/option")
-    await expect(dropCount).toHaveCount(10)
+test("Dropdown handling for Multiple Values", async ({ page }) => {
+  await page.goto("https://testautomationpractice.blogspot.com");
 
-})
+  const country_dropdown = await page.locator("#colors");
+  // ([])
 
-test ('Dropdown handling for Multiple Values', async ({page})=>{
+  //await country_dropdown.selectOption(['yellow','green'])
+  //await country_dropdown.selectOption([{label: 'White'},{label: 'Blue'}])
+  //await country_dropdown.selectOption([{index:1},{index:3}])
+  await country_dropdown.selectOption(["Red", "Blue", "Green"]);
+});
 
-    await page.goto('https://testautomationpractice.blogspot.com')
-    
-    const country_dropdown = await page.locator("#colors")
-    // ([])
+test("Dropdown handling Hover", async ({ page }) => {
+  await page.goto("https://testautomationpractice.blogspot.com");
 
-    //await country_dropdown.selectOption(['yellow','green'])        
-    //await country_dropdown.selectOption([{label: 'White'},{label: 'Blue'}])       
-    //await country_dropdown.selectOption([{index:1},{index:3}])        
-    await country_dropdown.selectOption(['Red','Blue','Green'])         
+  const hover = await page.locator("//button[@class='dropbtn']");
 
-
-})
-
-test ('Dropdown handling Hover', async ({page})=>{
-
-    await page.goto('https://testautomationpractice.blogspot.com')
-    
-    const hover = await page.locator("//button[@class='dropbtn']")
-
-    await hover.getByText('Mobiles').click()         
-
-
-})
-
+  await hover.getByText("Mobiles").click();
+});
 
 ////////////////////////////////////////////////////////////////////////////
 
+test("Date picker", async ({ page }) => {
+  await page.goto("https://testautomationpractice.blogspot.com");
 
-test ('Date picker', async ({page})=>{
-
-    await page.goto('https://testautomationpractice.blogspot.com')
-    
-    await page.locator("//input[@id='datepicker']").click()//.fill('08/12/2026')
-    await page.locator("//td[@class=' ui-datepicker-days-cell-over  ui-datepicker-today']").click()
-
-})
-
+  await page.locator("//input[@id='datepicker']").click(); //.fill('08/12/2026')
+  await page
+    .locator(
+      "//td[@class=' ui-datepicker-days-cell-over  ui-datepicker-today']",
+    )
+    .click();
+});

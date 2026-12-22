@@ -104,68 +104,45 @@ npx playwright test .\Amazon.spec.js --grep "@smoke|@sanity"
 
 */
 
-
-
 // Grouping of Test cases
 
-import {test} from '@playwright/test'
+import { test } from "@playwright/test";
 
 //// test suite ?? -- test suite me multiple tc likhe hote hai
 // test.describe
 
+test.describe("Test Suite 1", () => {
+  test("TC1", { tag: ["@smoke", "@abc", "@sanity"] }, async ({}) => {
+    console.log("TC1 running");
+  });
 
-test.describe('Test Suite 1', ()=>{
+  test("TC2", { tag: "@smoke" }, async ({}) => {
+    console.log("TC2 running");
+  });
 
-    test ('TC1',{tag:['@smoke','@abc','@sanity']}, async({})=>{
+  test("TC3", { tag: "@sanity" }, async ({}) => {
+    console.log("TC3 running");
+  });
 
-    console.log('TC1 running')
-})
+  test("TC4", { tag: "@abc" }, async ({}) => {
+    console.log("TC4 running");
+  });
 
+  test("TC5", { tag: "@abc" }, async ({}) => {
+    console.log("TC5 running");
+  });
 
-test ('TC2',{tag:'@smoke'}, async({})=>{
+  test("TC6@sanity", async ({}) => {
+    console.log("TC6 running");
+  });
+});
 
-    console.log('TC2 running')
-})
+test.describe("Test Suite 2", () => {
+  test("TC1", { tag: ["@smoke", "@abc", "@sanity"] }, async ({}) => {
+    console.log("TC1 running");
+  });
 
-
-test ('TC3',{tag:'@sanity'}, async({})=>{
-
-    console.log('TC3 running')
-})
-
-
-test ('TC4',{tag:'@abc'}, async({})=>{
-
-    console.log('TC4 running')
-})
-
-
-test ('TC5',{tag:'@abc'}, async({})=>{
-
-    console.log('TC5 running')
-})
-
-
-test ('TC6@sanity', async({})=>{
-
-    console.log('TC6 running')
-})
-
-})
-
-test.describe('Test Suite 2', ()=>{
-
-    test ('TC1',{tag:['@smoke','@abc','@sanity']}, async({})=>{
-
-    console.log('TC1 running')
-})
-
-
-test ('TC2',{tag:'@smoke'}, async({})=>{
-
-    console.log('TC2 running')
-})
-
-
-})
-
+  test("TC2", { tag: "@smoke" }, async ({}) => {
+    console.log("TC2 running");
+  });
+});

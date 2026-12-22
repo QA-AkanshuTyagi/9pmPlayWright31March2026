@@ -1,8 +1,8 @@
 /*
 Constructor ------
 - constructor is a block of code   
-jab bhi obj crate karte ho and uske bad sbse Pehle class level me jo constructor 
-initiate hoga wo chalega
+jab bhi obj create karte ho and uske bad sbse Pehle class level me jo block 
+initiate hoga wo constructor hoga
 
 
 class constructor {
